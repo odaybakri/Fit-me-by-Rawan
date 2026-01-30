@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Fit Me by Rawan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .logo {
+            margin: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            border: solid 2px purple;
+        }
+        
+        body {
+            background-color: hsl(30 20% 98% / 1);
+            font-family: "DM Sans", sans-serif;
+        }
+        
+        header {
+            background-color: transparent;
+            backdrop-filter: blur(2px);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            z-index: 100000000;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 0 20px;
+        }
+        
+        nav ul {
+            position: relative;
+            left: 370px;
+            display: flex;
+            justify-content: end;
+            list-style: none;
+            gap: 10px;
+            color: blueviolet;
+            text-decoration: none;
+        }
+        
+        nav ul a {
+            color: blueviolet;
+            text-decoration: none;
+            margin-right: 40px;
+            font-family: "Poppins", sans-serif;
+        }
+        
+        .header-img {
+            position: relative;
+            left: 700px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: rgb(226, 137, 152);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            padding-top: 140px;
+        }
+        
+        .page-title {
+            color: hsl(270 50% 40%);
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: "Poppins", sans-serif;
+        }
+        
+        .cart-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .cart-items-section {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .cart-summary-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .cart-items-container {
+            background-color: white;
+            border-radius: 30px;
+            border: solid 2px #eee;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: hsl(260 10% 50%);
+        }
+        
+        .empty-cart-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+        
+        .empty-cart h3 {
+            color: hsl(270 50% 40%);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            color: hsl(270 50% 40%);
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            font-family: "Poppins", sans-serif;
+        }
+        
+        .cart-item-price {
+            color: rgb(226, 137, 152);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .quantity-btn {
+            background-color: #f5f5f5;
+            border: none;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: hsl(270 50% 40%);
+        }
+        
+        .quantity-btn:hover {
+            background-color: #eaeaea;
+        }
+        
+        .quantity-display {
+            width: 40px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .remove-item {
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: #999;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .remove-item:hover {
+            background-color: #f5f5f5;
+            color: #ff4444;
+        }
+        
+        .summary-card {
+            background-color: white;
+            border-radius: 30px;
+            border: solid 2px #eee;
+            padding: 30px;
+            position: sticky;
+            top: 140px;
+        }
+        
+        .summary-title {
+            color: hsl(270 50% 40%);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-family: "Poppins", sans-serif;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: hsl(260 10% 50%);
+        }
+        
+        .summary-total {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-weight: bold;
+            color: hsl(270 50% 40%);
+            font-size: 1.25rem;
+        }
+        
+        .checkout-btn {
+            background-color: hsl(270 50% 40%);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: background-color 0.3s;
+            font-family: "Poppins", sans-serif;
+        }
+        
+        .checkout-btn:hover {
+            background-color: hsl(270 50% 35%);
+        }
+        
+        .continue-shopping {
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+            color: hsl(270 50% 40%);
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+        
+        .continue-shopping:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background-color: hsl(270 50% 40%);
+            height: 170px;
+            margin-top: 100px;
+        }
+        
+        .end-p1 {
+            font-family: "DM Sans", sans-serif;
+            color: #fff9;
+            position: relative;
+            left: 490px;
+            top: 90px;
+        }
+        
+        .end-p2 {
+            font-family: "DM Sans", sans-serif;
+            color: hsl(260 10% 50%);
+            position: relative;
+            left: 510px;
+            top: 100px;
+            font-size: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding-top: 120px;
+            }
+            
+            .cart-container {
+                flex-direction: column;
+            }
+            
+            .summary-card {
+                position: static;
+            }
+            
+            .end-p1, .end-p2 {
+                left: 50%;
+                transform: translateX(-50%);
+                text-align: center;
+                width: 90%;
+                position: absolute;
+            }
+            
+            .end-p1 {
+                top: 70px;
+            }
+            
+            .end-p2 {
+                top: 90px;
+            }
+            
+            nav ul {
+                left: 0;
+            }
+            
+            .header-img {
+                left: 0;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        /* =========================================== */
+/* CSS لجعل صفحة السلة متجاوبة */
+/* =========================================== */
+
+@media (max-width: 1200px) {
+    .container {
+        max-width: 95%;
+    }
+}
+
+@media (max-width: 992px) {
+    .cart-container {
+        flex-direction: column;
+    }
+    
+    .order-summary-card {
+        position: static;
+        margin-top: 30px;
+    }
+    
+    nav ul {
+        left: 200px;
+    }
+    
+    .cart-icon-container {
+        left: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* رأس متجاوب */
+    header {
+        flex-direction: column;
+        padding: 10px;
+    }
+    
+    .logo {
+        margin: 10px auto;
+    }
+    
+    nav ul {
+        position: static;
+        justify-content: center;
+        margin: 15px 0;
+        flex-wrap: wrap;
+    }
+    
+    nav ul a {
+        margin: 0 15px;
+    }
+    
+    .cart-icon-container {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        left: auto;
+    }
+    
+    /* المحتوى */
+    .container {
+        padding-top: 120px;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+    }
+    
+    .cart-item-img {
+        margin: 0 auto 15px;
+        width: 120px;
+        height: 120px;
+    }
+    
+    .cart-item-details {
+        margin-bottom: 15px;
+    }
+    
+    .cart-item-controls {
+        justify-content: center;
+    }
+    
+    .end-p1, .end-p2 {
+        position: static;
+        text-align: center;
+        margin: 10px 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .form-container, .order-summary-card {
+        padding: 20px;
+    }
+    
+    .form-title, .summary-title {
+        font-size: 1.2rem;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .cart-item-img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .quantity-control {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    nav ul a {
+        margin: 5px 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <img src="images/logo.jpg" alt="logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Menu</a></li>
+                <li><a href="About.html">About Us</a></li>
+            </ul>
+        </nav>
+        <a href="cart.html" class="cart-icon-container">
+            <img src="images/shopping_bag_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.png" alt="Cart" class="header-img">
+            <span class="cart-count">0</span>
+        </a>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">Your Shopping Cart</h1>
+        
+        <div class="cart-container">
+            <div class="cart-items-section">
+                <div class="cart-items-container">
+                    <div id="cart-items">
+                        <!-- سيتم ملء هذا القسم بالعنوات -->
+                    </div>
+                    
+                    <div id="empty-cart" class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some delicious treats from our menu!</p>
+                        <a href="shop.html" class="continue-shopping" style="margin-top: 20px; display: inline-block;">
+                            Browse Products →
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cart-summary-section">
+                <div class="summary-card">
+                    <h2 class="summary-title">Order Summary</h2>
+                    
+                    <div id="cart-summary" style="display: none;">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (15%):</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total:</span>
+                            <span id="total">$0.00</span>
+                        </div>
+                        
+<!-- في ملف cart.html، تأكد أن زر Checkout هكذا -->
+<!-- في ملف cart.html، تأكد من زر Checkout هكذا -->
+<button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+                        <a href="shop.html" class="continue-shopping">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p class="end-p1">Homemade happiness in every bite.</p>
+        <p class="end-p2">© 2026 Fit Me. All rights reserved.</p>
+    </footer>
+
+    <script src="shop.js"></script>
+    <script>
+        // تحديث العداد عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof updateCartCount === 'function') {
+                updateCartCount();
+            }
+            if (typeof renderCartItems === 'function') {
+                renderCartItems();
+            }
+        });
+        
+        // دالة إتمام الشراء
+        function checkout() {
+            if (typeof checkout === 'function') {
+                checkout();
+            } else {
+                alert('Checkout functionality loaded!');
+            }
+        }
+    </script>
+</body>
+</html>
